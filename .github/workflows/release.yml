@@ -1,0 +1,39 @@
+# Ao publicar uma tag v* (ex.: v1.0.1), gera o zip da extensão e cria a Release no GitHub com ele anexado.
+# A versão da tag precisa ser a mesma do extension/manifest.json.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Conferir a versão
+        run: |
+          v=$(node -p "require('./extension/manifest.json').version")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "A tag $GITHUB_REF_NAME não bate com a versão $v do manifest.json"
+            exit 1
+          fi
+
+      - name: Conferir a sintaxe dos scripts
+        run: for f in extension/*.js; do node --check "$f"; done
+
+      - name: Gerar o zip
+        run: node scripts/build-zip.mjs --out "dist/figurinha-com-som-$GITHUB_REF_NAME.zip"
+
+      - name: Criar a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes

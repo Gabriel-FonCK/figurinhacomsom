@@ -1,0 +1,327 @@
+---
+import '@fontsource/bricolage-grotesque/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import { getReleaseInfo } from '../utils/release';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = '/' } = Astro.props;
+const release = getReleaseInfo();
+const siteOrigin = 'https://figurinhacomsom-fonck.vercel.app';
+const canonicalUrl = canonicalPath === '/' ? siteOrigin : `${siteOrigin}${canonicalPath}`;
+const ogImageUrl = `${siteOrigin}/og.png`;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-type="software">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#007a5e" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Figurinha com som" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Figurinha com som para WhatsApp Web: conversa com a figurinha animada do Siu pronta para tocar com um clique." />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" width="32" height="32" alt="" class="brand__icon" />
+          <span class="brand__text">Figurinha com som</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="/#instalar">Instalar</a>
+          <a href="/#como-usar">Como usar</a>
+          <a href="/#recursos">Recursos</a>
+          <a href="/#duvidas">Dúvidas</a>
+          <a href="/privacidade">Privacidade</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <a
+            class="btn btn--primary btn--sm header-cta"
+            href={release.downloadHref}
+            download="figurinha-com-som.zip"
+            data-track-download="header"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+            </svg>
+            <span>Baixar grátis</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="t-icon-swap" data-state="a" aria-hidden="true">
+              <span class="t-icon" data-icon="a">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </span>
+              <span class="t-icon" data-icon="b">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="wrap mobile-menu__inner">
+          <a href="/#instalar" class="mobile-menu__link">Instalar em 5 passos</a>
+          <a href="/#como-usar" class="mobile-menu__link">Fazendo a figurinha</a>
+          <a href="/#recursos" class="mobile-menu__link">Recursos</a>
+          <a href="/#como-funciona" class="mobile-menu__link">Como funciona</a>
+          <a href="/#duvidas" class="mobile-menu__link">Perguntas frequentes</a>
+          <a href="/privacidade" class="mobile-menu__link">Privacidade</a>
+          <a
+            href={release.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-menu__link"
+          >
+            Código no GitHub
+          </a>
+          <a
+            class="btn btn--primary mobile-menu__cta"
+            href={release.downloadHref}
+            download="figurinha-com-som.zip"
+            data-track-download="mobile-menu"
+          >
+            <span>Baixar grátis</span>
+            <span class="btn-meta tnum">{release.zipSizeKb} KB</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <script>
+      import { inject, track } from '@vercel/analytics';
+
+      // Vercel Web Analytics (sem cookies; roda fora de localhost onde /_vercel/insights existe)
+      const isLocal =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      if (!isLocal) {
+        inject();
+      }
+
+      document.addEventListener('click', (ev) => {
+        const target = ev.target instanceof Element ? ev.target.closest('[data-track-download]') : null;
+        if (target) {
+          const source = target.getAttribute('data-track-download') || 'button';
+          track('download', { source });
+        }
+      });
+
+      // Mobile menu toggle
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const swap = toggle?.querySelector('.t-icon-swap');
+
+      function setMenuOpen(open: boolean) {
+        if (!toggle || !menu) return;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        swap?.setAttribute('data-state', open ? 'b' : 'a');
+        menu.hidden = !open;
+      }
+
+      toggle?.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        setMenuOpen(!isOpen);
+      });
+
+      menu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          toggle.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgb(250 249 246 / 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    min-height: 44px;
+    flex-shrink: 0;
+  }
+
+  .brand__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .brand__text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+    transition:
+      color var(--duration-quick) var(--ease-out),
+      background-color var(--duration-quick) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .site-nav a:hover {
+      color: var(--ink);
+      background-color: var(--bg-subtle);
+    }
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .menu-btn {
+    display: none;
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--border);
+    background: var(--bg-canvas);
+    padding-block: 16px 24px;
+  }
+
+  .mobile-menu__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 8px;
+    font-size: 1.02rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-menu__cta {
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  @media (max-width: 880px) {
+    .site-nav {
+      display: none;
+    }
+    .menu-btn {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .header-cta {
+      display: none;
+    }
+  }
+</style>

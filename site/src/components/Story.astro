@@ -1,0 +1,118 @@
+---
+const statement =
+  'Meu celular não estava no beta das figurinhas com som. O pessoal mandando no grupo e eu só ouvindo. As extensões que encontrei cobravam por crédito, então fiz a minha e deixei o código aberto.';
+const words = statement.split(' ');
+---
+
+<section class="section story" aria-labelledby="historia-titulo" data-statement-section>
+  <div class="wrap story__inner">
+    <h2 id="historia-titulo" class="story__label">Por que eu fiz isso</h2>
+
+    <p class="story__text" data-statement>
+      {words.map((w, i) => (
+        <Fragment>
+          <span class="story__word">{w}</span>{i < words.length - 1 ? ' ' : ''}
+        </Fragment>
+      ))}
+    </p>
+
+    <div class="story__author">
+      <img src="/favicon.svg" width="28" height="28" alt="" class="story__mark" loading="lazy" />
+      <span>Gabriel FonCK</span>
+      <span class="story__handle">by fonck</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Acende a frase palavra por palavra conforme a seção sobe na tela.
+  // Sem JS ou com "reduzir movimento", a frase já aparece inteira.
+  const section = document.querySelector<HTMLElement>('[data-statement-section]');
+  const text = section?.querySelector<HTMLElement>('[data-statement]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section && text && !reduce) {
+    const words = Array.from(text.querySelectorAll<HTMLElement>('.story__word'));
+    text.dataset.enhanced = 'true';
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const top = text.getBoundingClientRect().top;
+      // começa quando a frase entra a 85% da altura, termina quando chega a 35%
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - top) / (vh * 0.5)));
+      const lit = Math.round(progress * words.length);
+      words.forEach((el, i) => el.classList.toggle('is-lit', i < lit));
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+</script>
+
+<style>
+  .story {
+    padding-block: clamp(72px, 10vw, 140px);
+  }
+
+  .story__inner {
+    display: grid;
+    gap: 28px;
+    max-width: 980px;
+  }
+
+  .story__label {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+  }
+
+  .story__text {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .story__text[data-enhanced='true'] .story__word {
+    color: #86837a;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .story__text[data-enhanced='true'] .story__word.is-lit {
+    color: var(--ink);
+  }
+
+  .story__author {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .story__mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+
+  .story__handle {
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+</style>

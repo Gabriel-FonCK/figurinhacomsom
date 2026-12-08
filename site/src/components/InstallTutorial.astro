@@ -1,0 +1,1650 @@
+---
+import { Image } from 'astro:assets';
+import chromeStep4 from '../assets/prints/chrome-passo-4-modo-dev.webp';
+import chromeStep5 from '../assets/prints/chrome-passo-5-carregar.webp';
+import painelLauncher from '../assets/prints/painel-launcher.webp';
+import { getReleaseInfo } from '../utils/release';
+
+const release = getReleaseInfo();
+---
+
+<section class="section install" id="instalar" aria-labelledby="instalar-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="instalar-titulo">Instale em 5 passos</h2>
+      <p>
+        A extensão não está na Chrome Web Store, então a instalação é pelo modo do desenvolvedor. Leva um minuto. Marque cada passo conforme for fazendo: seu progresso fica salvo neste navegador.
+      </p>
+    </div>
+
+    <div class="install-controls">
+      <div class="browser-switch">
+        <span class="browser-switch__label" id="browser-label">Seu navegador:</span>
+        <div class="t-tabs" role="tablist" aria-labelledby="browser-label" id="browser-tabs">
+          <span class="t-tabs-pill" aria-hidden="true"></span>
+          <button type="button" class="t-tab" role="tab" id="tab-chrome" aria-selected="true" aria-controls="install-steps-panel" tabindex="0" data-browser="chrome">Chrome</button>
+          <button type="button" class="t-tab" role="tab" id="tab-edge" aria-selected="false" aria-controls="install-steps-panel" tabindex="-1" data-browser="edge">Edge</button>
+          <button type="button" class="t-tab" role="tab" id="tab-brave" aria-selected="false" aria-controls="install-steps-panel" tabindex="-1" data-browser="brave">Brave</button>
+        </div>
+      </div>
+
+      <div class="progress-box" aria-live="polite">
+        <div class="progress-box__top">
+          <span class="progress-box__count tnum" id="checklist-count">0 de 5 feitos</span>
+          <button type="button" class="progress-box__reset" id="checklist-reset" hidden>Limpar</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="stepper" id="stepper" aria-label="Passos da instalação" hidden>
+      <ol class="stepper__rail">
+        <li><button type="button" class="stepper__dot tnum" data-go="1" aria-label="Passo 1">1</button></li>
+        <li><button type="button" class="stepper__dot tnum" data-go="2" aria-label="Passo 2">2</button></li>
+        <li><button type="button" class="stepper__dot tnum" data-go="3" aria-label="Passo 3">3</button></li>
+        <li><button type="button" class="stepper__dot tnum" data-go="4" aria-label="Passo 4">4</button></li>
+        <li><button type="button" class="stepper__dot tnum" data-go="5" aria-label="Passo 5">5</button></li>
+      </ol>
+      <div class="stepper__buttons">
+        <button type="button" class="btn btn--secondary" id="step-prev">Passo anterior</button>
+        <button type="button" class="btn btn--primary" id="step-next">Próximo passo</button>
+      </div>
+    </nav>
+
+    <div id="install-steps-panel" role="tabpanel" aria-labelledby="tab-chrome">
+    <ol class="steps-list">
+      <!-- PASSO 1 -->
+      <li class="step-card" data-step="1">
+        <div class="step-card__head">
+          <div class="step-card__id">
+            <span class="step-num tnum" aria-hidden="true">1</span>
+            <div>
+              <h3>Baixe o arquivo zip</h3>
+              <p class="step-action">
+                Clique no botão abaixo para baixar <code>figurinha-com-som.zip</code> (<span class="tnum">{release.zipSizeKb} KB</span>). Ele vai direto para a sua pasta de Downloads.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="step-check-btn"
+            role="checkbox"
+            aria-checked="false"
+            data-step-check="1"
+            aria-label="Marcar passo 1 como feito"
+          >
+            <span class="t-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12">
+                <path d="M2 6.4 4.8 9.2 10 3" />
+              </svg>
+            </span>
+            <span class="step-check-label">Feito</span>
+          </button>
+        </div>
+
+        <div class="step-card__body">
+          <div class="step-inline-actions">
+            <a
+              class="btn btn--primary btn--sm"
+              href={release.downloadHref}
+              download="figurinha-com-som.zip"
+              data-track-download="tutorial-step-1"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+              </svg>
+              <span>Baixar figurinha-com-som.zip</span>
+              <span class="btn-meta tnum">{release.zipSizeKb} KB</span>
+            </a>
+            <a class="step-alt-link" href={release.releasesUrl} target="_blank" rel="noopener noreferrer">
+              Ou baixar pelo GitHub Releases
+            </a>
+          </div>
+
+          <div class="visual-frame visual-frame--ui" aria-label="Ilustração da barra de downloads do navegador destacando o arquivo figurinha-com-som.zip">
+            <div class="mock-browser-bar">
+              <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="mock-omnibox">figurinhacomsom-fonck.vercel.app</div>
+              <div class="mock-dl-trigger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+                </svg>
+              </div>
+            </div>
+            <div class="mock-dl-popover">
+              <span class="mock-dl-title">Downloads recentes</span>
+              <div class="mock-dl-item">
+                <span class="mock-zip-badge" aria-hidden="true">ZIP</span>
+                <div class="mock-dl-info">
+                  <strong>figurinha-com-som.zip</strong>
+                  <span class="tnum">{release.zipSizeKb} KB · Concluído</span>
+                </div>
+                <span class="callout-pill">Clique na pasta para abrir</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <p>
+              <strong>Deu certo se você vê:</strong> o aviso de download concluído no canto superior direito do navegador mostrando <code>figurinha-com-som.zip</code>.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <!-- PASSO 2 -->
+      <li class="step-card" data-step="2">
+        <div class="step-card__head">
+          <div class="step-card__id">
+            <span class="step-num tnum" aria-hidden="true">2</span>
+            <div>
+              <h3>Extraia o zip e guarde a pasta num lugar fixo</h3>
+              <p class="step-action">
+                No Windows, clique com o botão direito em <code>figurinha-com-som.zip</code> e escolha <strong>Extrair tudo…</strong>. Se usar WinRAR ou 7-Zip, escolha <strong>Extrair para figurinha-com-som\</strong> (nunca "Extrair aqui"). No Mac, dê dois cliques no arquivo.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="step-check-btn"
+            role="checkbox"
+            aria-checked="false"
+            data-step-check="2"
+            aria-label="Marcar passo 2 como feito"
+          >
+            <span class="t-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12">
+                <path d="M2 6.4 4.8 9.2 10 3" />
+              </svg>
+            </span>
+            <span class="step-check-label">Feito</span>
+          </button>
+        </div>
+
+        <div class="step-card__body">
+          <div class="visual-frame visual-frame--ui" aria-label="Ilustração mostrando a extração do zip e os arquivos dentro da pasta figurinha-com-som">
+            <div class="extract-grid">
+              <div class="extract-col">
+                <span class="extract-col__label">1. Arquivo baixado</span>
+                <div class="file-row file-row--zip">
+                  <span class="mock-zip-badge" aria-hidden="true">ZIP</span>
+                  <span>figurinha-com-som.zip</span>
+                </div>
+                <div class="context-menu">
+                  <div class="context-menu__item">Abrir</div>
+                  <div class="context-menu__item context-menu__item--focus">
+                    <span>Extrair tudo…</span>
+                    <span class="callout-dot" aria-hidden="true"></span>
+                  </div>
+                  <div class="context-menu__item">Copiar</div>
+                </div>
+              </div>
+
+              <div class="extract-arrow" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </div>
+
+              <div class="extract-col">
+                <span class="extract-col__label">2. Pasta extraída (guarde em Documentos)</span>
+                <div class="folder-tree">
+                  <div class="folder-tree__root">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    <strong>figurinha-com-som</strong>
+                  </div>
+                  <ul class="folder-tree__files">
+                    <li class="folder-tree__key">
+                      <code>manifest.json</code>
+                      <span class="callout-pill">Esta é a pasta certa</span>
+                    </li>
+                    <li><code>panel.js</code></li>
+                    <li><code>lib.js</code></li>
+                    <li><code>background.js</code></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="warn-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5.5M12 16.5h.01" />
+            </svg>
+            <p>
+              <strong>Dica importante:</strong> mova a pasta <code>figurinha-com-som</code> para Documentos ou outra pasta fixa. Se você apagar essa pasta quando limpar Downloads, a extensão para de funcionar.
+            </p>
+          </div>
+
+          <div class="verify-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <p>
+              <strong>Deu certo se você vê:</strong> uma pasta normal chamada <code>figurinha-com-som</code> (sem zíper no ícone) com o arquivo <code>manifest.json</code> logo dentro dela.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <!-- PASSO 3 -->
+      <li class="step-card" data-step="3">
+        <div class="step-card__head">
+          <div class="step-card__id">
+            <span class="step-num tnum" aria-hidden="true">3</span>
+            <div>
+              <h3>Abra <code data-browser-url>chrome://extensions</code></h3>
+              <p class="step-action">
+                Copie o endereço abaixo, abra uma nova aba, cole na barra de endereços (<code>Ctrl+V</code> ou <code>Cmd+V</code>) e aperte Enter. O navegador bloqueia links clicáveis para essa página por segurança.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="step-check-btn"
+            role="checkbox"
+            aria-checked="false"
+            data-step-check="3"
+            aria-label="Marcar passo 3 como feito"
+          >
+            <span class="t-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12">
+                <path d="M2 6.4 4.8 9.2 10 3" />
+              </svg>
+            </span>
+            <span class="step-check-label">Feito</span>
+          </button>
+        </div>
+
+        <div class="step-card__body">
+          <div class="copy-bar">
+            <code class="copy-bar__url" id="ext-url-display" data-browser-url>chrome://extensions</code>
+            <button type="button" class="btn btn--primary btn--sm copy-btn" id="copy-ext-url">
+              <span class="t-icon-swap" data-state="a" id="copy-icon-swap" aria-hidden="true">
+                <span class="t-icon" data-icon="a">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </span>
+                <span class="t-icon" data-icon="b">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                </span>
+              </span>
+              <span id="copy-ext-label">Copiar endereço</span>
+            </button>
+          </div>
+          <span class="sr-only" id="copy-live" aria-live="polite"></span>
+
+          <div class="visual-frame visual-frame--ui" aria-label="Ilustração da barra de endereços do navegador onde colar o endereço das extensões">
+            <div class="mock-browser-bar mock-browser-bar--focus">
+              <div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="mock-omnibox mock-omnibox--active">
+                <span data-browser-url>chrome://extensions</span>
+                <span class="mock-caret" aria-hidden="true"></span>
+              </div>
+              <span class="callout-pill">Cole aqui e aperte Enter</span>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <p>
+              <strong>Deu certo se você vê:</strong> a página "Extensões" do navegador, listando as extensões que você já tem instaladas.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <!-- PASSO 4 -->
+      <li class="step-card" data-step="4">
+        <div class="step-card__head">
+          <div class="step-card__id">
+            <span class="step-num tnum" aria-hidden="true">4</span>
+            <div>
+              <h3>Ligue o <span data-browser-devlabel>Modo do desenvolvedor</span></h3>
+              <p class="step-action" id="step4-action">
+                No canto superior direito da página de extensões, clique na chave <strong>Modo do desenvolvedor</strong> para deixá-la ligada.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="step-check-btn"
+            role="checkbox"
+            aria-checked="false"
+            data-step-check="4"
+            aria-label="Marcar passo 4 como feito"
+          >
+            <span class="t-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12">
+                <path d="M2 6.4 4.8 9.2 10 3" />
+              </svg>
+            </span>
+            <span class="step-check-label">Feito</span>
+          </button>
+        </div>
+
+        <div class="step-card__body">
+          <div class="warn-box edge-note" id="edge-dev-note" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.5v5.5M12 16.5h.01" />
+            </svg>
+            <p>
+              <strong>No Microsoft Edge:</strong> a chave <strong>Modo de desenvolvedor</strong> fica no menu lateral esquerdo (não no canto superior direito como no print do Chrome abaixo).
+            </p>
+          </div>
+
+          <div class="visual-frame visual-frame--shot">
+            <Image
+              src={chromeStep4}
+              alt="Captura real da página chrome://extensions em português com destaque na chave Modo do desenvolvedor no canto superior direito"
+              widths={[640, 1080]}
+              sizes="(max-width: 768px) 100vw, 860px"
+              format="webp"
+              quality={86}
+              loading="lazy"
+            />
+            <svg class="shot-overlay" viewBox="0 0 1080 560" fill="none" aria-hidden="true">
+              <rect x="876" y="7" width="196" height="42" rx="21" stroke="#007a5e" stroke-width="4" fill="rgb(0 122 94 / 0.12)" />
+              <path d="M976 100 L976 54" stroke="#007a5e" stroke-width="4" stroke-linecap="round" />
+              <path d="M964 66 L976 52 L988 66" stroke="#007a5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="820" y="102" width="248" height="44" rx="22" fill="#007a5e" />
+              <text x="944" y="130" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="600">Ligue esta chave aqui</text>
+            </svg>
+          </div>
+
+          <div class="verify-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <p>
+              <strong>Deu certo se você vê:</strong> uma barra nova aparecer no topo da página com o botão <strong data-browser-loadbtn>Carregar sem compactação</strong>.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <!-- PASSO 5 -->
+      <li class="step-card" data-step="5">
+        <div class="step-card__head">
+          <div class="step-card__id">
+            <span class="step-num tnum" aria-hidden="true">5</span>
+            <div>
+              <h3>Clique em <span data-browser-loadbtn>Carregar sem compactação</span> e escolha a pasta</h3>
+              <p class="step-action">
+                Clique em <strong data-browser-loadbtn>Carregar sem compactação</strong> e selecione a pasta <code>figurinha-com-som</code> que você extraiu no passo 2, a que tem o <code>manifest.json</code> logo dentro.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="step-check-btn"
+            role="checkbox"
+            aria-checked="false"
+            data-step-check="5"
+            aria-label="Marcar passo 5 como feito"
+          >
+            <span class="t-check" aria-hidden="true">
+              <svg viewBox="0 0 12 12">
+                <path d="M2 6.4 4.8 9.2 10 3" />
+              </svg>
+            </span>
+            <span class="step-check-label">Feito</span>
+          </button>
+        </div>
+
+        <div class="step-card__body">
+          <div class="visual-frame visual-frame--shot">
+            <Image
+              src={chromeStep5}
+              alt="Captura real da página chrome://extensions com Modo do desenvolvedor ligado, botão Carregar sem compactação no topo e o cartão Figurinha com som carregado"
+              widths={[640, 1080]}
+              sizes="(max-width: 768px) 100vw, 860px"
+              format="webp"
+              quality={86}
+              loading="lazy"
+            />
+            <svg class="shot-overlay" viewBox="0 0 1080 560" fill="none" aria-hidden="true">
+              <rect x="21" y="63" width="198" height="42" rx="21" stroke="#007a5e" stroke-width="4" fill="rgb(0 122 94 / 0.12)" />
+              <path d="M120 156 L120 110" stroke="#007a5e" stroke-width="4" stroke-linecap="round" />
+              <path d="M108 122 L120 108 L132 122" stroke="#007a5e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="21" y="158" width="276" height="44" rx="22" fill="#007a5e" />
+              <text x="159" y="186" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="18" font-weight="600">Clique aqui e escolha a pasta</text>
+            </svg>
+          </div>
+
+          <div class="expected-ext-card" aria-label="Exemplo do cartão da extensão instalada com sucesso">
+            <img src="/favicon.svg" width="44" height="44" alt="" class="expected-ext-card__icon" loading="lazy" />
+            <div class="expected-ext-card__info">
+              <div class="expected-ext-card__top">
+                <strong>Figurinha com som</strong>
+                <span class="tnum">{release.version}</span>
+              </div>
+              <p>Cria e envia figurinhas com som no WhatsApp Web. Grátis, sem limite e no seu navegador.</p>
+            </div>
+            <span class="expected-ext-card__switch" aria-hidden="true">
+              <span></span>
+            </span>
+          </div>
+
+          <div class="verify-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <p>
+              <strong>Deu certo se você vê:</strong> o cartão <strong>Figurinha com som</strong> aparecer na lista com o ícone verde e a chave ligada.
+            </p>
+          </div>
+        </div>
+      </li>
+    </ol>
+    </div>
+
+    <!-- PRONTO -->
+    <div class="ready-card">
+      <div class="ready-card__copy">
+        <h3>Pronto. Agora abra o WhatsApp Web.</h3>
+        <p>
+          Abra (ou recarregue com <code>F5</code>) o WhatsApp Web no computador. Um botão verde redondo com o ícone de figurinha aparece no canto inferior direito da conversa. Clique nele para abrir a gaveta.
+        </p>
+        <div class="ready-card__actions">
+          <a class="btn btn--primary btn--sm" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer">
+            <span>Abrir WhatsApp Web</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ready-card__shot">
+        <Image
+          src={painelLauncher}
+          alt="Botão verde redondo da extensão Figurinha com som no canto inferior direito da conversa"
+          widths={[480, 720]}
+          sizes="(max-width: 768px) 100vw, 440px"
+          format="webp"
+          quality={88}
+          loading="lazy"
+        />
+        <svg class="shot-overlay" viewBox="0 0 720 420" fill="none" aria-hidden="true">
+          <circle cx="669" cy="315" r="35" stroke="#007a5e" stroke-width="4" stroke-dasharray="6 5" />
+          <path d="M566 315 L624 315" stroke="#007a5e" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M614 305 L626 315 L614 325" stroke="#007a5e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect x="358" y="293" width="202" height="44" rx="22" fill="#007a5e" />
+          <text x="459" y="321" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="16" font-weight="600">Clique aqui para abrir</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ERROS COMUNS -->
+    <div class="trouble-wrap">
+      <h3>Travou em algum passo? Veja os 3 erros mais comuns</h3>
+      <div class="acc-list">
+        <div class="t-acc acc-item" data-open="false">
+          <button type="button" class="t-acc-head acc-btn" aria-expanded="false">
+            <span>Apareceu "Arquivo manifest ausente ou ilegível"</span>
+            <span class="t-acc-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6.5L8 10.5L12 6.5" />
+              </svg>
+            </span>
+          </button>
+          <div class="t-acc-panel">
+            <div class="t-acc-panel-inner acc-body">
+              <p>
+                Você escolheu o arquivo <code>.zip</code> sem extrair ou selecionou uma pasta de fora. Abra a pasta extraída até enxergar o arquivo <code>manifest.json</code> e selecione essa pasta no botão <span data-browser-loadbtn>Carregar sem compactação</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-acc acc-item" data-open="false">
+          <button type="button" class="t-acc-head acc-btn" aria-expanded="false">
+            <span>A extensão sumiu depois de alguns dias</span>
+            <span class="t-acc-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6.5L8 10.5L12 6.5" />
+              </svg>
+            </span>
+          </button>
+          <div class="t-acc-panel">
+            <div class="t-acc-panel-inner acc-body">
+              <p>
+                Provavelmente a pasta <code>figurinha-com-som</code> ficou em Downloads e foi apagada ou movida. Extraia o zip de novo em uma pasta fixa (como Documentos) e repita apenas o passo 5.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="t-acc acc-item" data-open="false">
+          <button type="button" class="t-acc-head acc-btn" aria-expanded="false">
+            <span>O Chrome mostrou um aviso sobre extensões em modo desenvolvedor</span>
+            <span class="t-acc-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6.5L8 10.5L12 6.5" />
+              </svg>
+            </span>
+          </button>
+          <div class="t-acc-panel">
+            <div class="t-acc-panel-inner acc-body">
+              <p>
+                Isso é padrão do Chrome para qualquer extensão instalada fora da loja. Clique no X ou em Cancelar para dispensar o aviso; a extensão continua ativa normalmente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 1. Browser tabs (transitions-dev 16-tabs-sliding)
+  type BrowserKey = 'chrome' | 'edge' | 'brave';
+  const BROWSERS: Record<
+    BrowserKey,
+    { url: string; devLabel: string; devAction: string; loadBtn: string; isEdge: boolean }
+  > = {
+    chrome: {
+      url: 'chrome://extensions',
+      devLabel: 'Modo do desenvolvedor',
+      devAction:
+        'No canto superior direito da página de extensões, clique na chave <strong>Modo do desenvolvedor</strong> para deixá-la ligada.',
+      loadBtn: 'Carregar sem compactação',
+      isEdge: false,
+    },
+    edge: {
+      url: 'edge://extensions',
+      devLabel: 'Modo de desenvolvedor',
+      devAction:
+        'No menu lateral esquerdo da página de extensões do Edge, clique na chave <strong>Modo de desenvolvedor</strong> para deixá-la ligada.',
+      loadBtn: 'Carregar sem pacote',
+      isEdge: true,
+    },
+    brave: {
+      url: 'brave://extensions',
+      devLabel: 'Modo do desenvolvedor',
+      devAction:
+        'No canto superior direito da página de extensões do Brave, clique na chave <strong>Modo do desenvolvedor</strong> para deixá-la ligada.',
+      loadBtn: 'Carregar sem compactação',
+      isEdge: false,
+    },
+  };
+
+  let currentBrowser: BrowserKey = 'chrome';
+  const bar = document.getElementById('browser-tabs');
+  const pill = bar?.querySelector('.t-tabs-pill') as HTMLElement | null;
+  const tabs = Array.from(bar?.querySelectorAll<HTMLButtonElement>('.t-tab') || []);
+
+  function movePill(tab: HTMLButtonElement, animate: boolean) {
+    if (!pill) return;
+    if (!animate) {
+      const prev = pill.style.transition;
+      pill.style.transition = 'none';
+      pill.style.transform = `translateX(${tab.offsetLeft}px)`;
+      pill.style.width = `${tab.offsetWidth}px`;
+      void pill.offsetWidth;
+      pill.style.transition = prev;
+    } else {
+      pill.style.transform = `translateX(${tab.offsetLeft}px)`;
+      pill.style.width = `${tab.offsetWidth}px`;
+    }
+  }
+
+  function applyBrowser(key: BrowserKey) {
+    currentBrowser = key;
+    const cfg = BROWSERS[key];
+    document.querySelectorAll('[data-browser-url]').forEach((el) => {
+      el.textContent = cfg.url;
+    });
+    document.querySelectorAll('[data-browser-devlabel]').forEach((el) => {
+      el.textContent = cfg.devLabel;
+    });
+    document.querySelectorAll('[data-browser-loadbtn]').forEach((el) => {
+      el.textContent = cfg.loadBtn;
+    });
+    const step4Action = document.getElementById('step4-action');
+    if (step4Action) step4Action.innerHTML = cfg.devAction;
+    const edgeNote = document.getElementById('edge-dev-note');
+    if (edgeNote) edgeNote.hidden = !cfg.isEdge;
+  }
+
+  const getActiveTab = () =>
+    tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+
+  function activateBrowserTab(tab: HTMLButtonElement, animate: boolean) {
+    tabs.forEach((t) => {
+      const isSelected = t === tab;
+      t.setAttribute('aria-selected', String(isSelected));
+      t.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+    const stepsPanel = document.getElementById('install-steps-panel');
+    if (stepsPanel && tab.id) stepsPanel.setAttribute('aria-labelledby', tab.id);
+    movePill(tab, animate);
+    const key = (tab.dataset.browser || 'chrome') as BrowserKey;
+    applyBrowser(key);
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateBrowserTab(tab, true));
+    tab.addEventListener('keydown', (ev) => {
+      let nextIdx = -1;
+      if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      else if (ev.key === 'Home') nextIdx = 0;
+      else if (ev.key === 'End') nextIdx = tabs.length - 1;
+      if (nextIdx >= 0) {
+        ev.preventDefault();
+        const nextTab = tabs[nextIdx];
+        activateBrowserTab(nextTab, true);
+        nextTab.focus();
+      }
+    });
+  });
+
+  if (tabs.length > 0) {
+    requestAnimationFrame(() => movePill(getActiveTab(), false));
+    window.addEventListener('resize', () => movePill(getActiveTab(), false));
+  }
+
+  // 2. Copy address button with icon swap (transitions-dev 09-icon-swap)
+  const copyBtn = document.getElementById('copy-ext-url');
+  const copyLabel = document.getElementById('copy-ext-label');
+  const copySwap = document.getElementById('copy-icon-swap');
+  const copyLive = document.getElementById('copy-live');
+  let copyTimer = 0;
+
+  copyBtn?.addEventListener('click', async () => {
+    const url = BROWSERS[currentBrowser].url;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+
+    if (copyLabel) copyLabel.textContent = 'Copiado!';
+    copySwap?.setAttribute('data-state', 'b');
+    if (copyLive) copyLive.textContent = `${url} copiado para a área de transferência.`;
+
+    window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      if (copyLabel) copyLabel.textContent = 'Copiar endereço';
+      copySwap?.setAttribute('data-state', 'a');
+      if (copyLive) copyLive.textContent = '';
+    }, 2400);
+  });
+
+  // 3. Persistent 5-step checklist (localStorage + transitions-dev 25-checkbox-check)
+  const STORAGE_KEY = 'figsom_install_steps_v1';
+  const checkButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-step-check]'));
+  const countEl = document.getElementById('checklist-count');
+  const fillEl = document.getElementById('checklist-fill') as HTMLElement | null;
+  const resetBtn = document.getElementById('checklist-reset') as HTMLButtonElement | null;
+
+  // Calibrate stroke-dasharray for each checkmark SVG path
+  checkButtons.forEach((btn) => {
+    const path = btn.querySelector('svg path') as SVGPathElement | null;
+    if (path) {
+      const len = Math.ceil(path.getTotalLength());
+      btn.style.setProperty('--check-len', String(len));
+    }
+  });
+
+  function loadChecked(): Set<string> {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveChecked(set: Set<string>) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  let checked = loadChecked();
+
+  function renderChecklist() {
+    checkButtons.forEach((btn) => {
+      const step = btn.dataset.stepCheck || '';
+      const isDone = checked.has(step);
+      btn.setAttribute('aria-checked', String(isDone));
+      const box = btn.querySelector('.t-check');
+      box?.setAttribute('data-checked', String(isDone));
+      const card = btn.closest('.step-card');
+      card?.setAttribute('data-done', String(isDone));
+    });
+
+    const total = checkButtons.length;
+    const done = checked.size;
+    if (countEl) {
+      countEl.textContent =
+        done === total
+          ? `${done} de ${total} feitos · Pronto para usar`
+          : `${done} de ${total} feitos`;
+    }
+    if (fillEl) {
+      fillEl.style.transform = `scaleX(${total > 0 ? done / total : 0})`;
+    }
+    if (resetBtn) {
+      resetBtn.hidden = done === 0;
+    }
+  }
+
+  checkButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const step = btn.dataset.stepCheck || '';
+      if (checked.has(step)) checked.delete(step);
+      else checked.add(step);
+      saveChecked(checked);
+      renderChecklist();
+    });
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    checked = new Set();
+    saveChecked(checked);
+    renderChecklist();
+  });
+
+  renderChecklist();
+
+  // 3b. Um passo por vez (melhoria progressiva: sem JavaScript, todos os passos aparecem)
+  const stepsList = document.querySelector<HTMLElement>('.steps-list');
+  const stepper = document.getElementById('stepper');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.steps-list > .step-card'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.stepper__dot'));
+  const prevBtn = document.getElementById('step-prev') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('step-next') as HTMLButtonElement | null;
+  const STEP_KEY = 'figsom_install_current_v1';
+  let current = 1;
+
+  function showStep(n: number, scroll = false) {
+    current = Math.min(cards.length, Math.max(1, n));
+    cards.forEach((c, i) => {
+      if (i + 1 === current) c.setAttribute('data-active', 'true');
+      else c.removeAttribute('data-active');
+    });
+    dots.forEach((d, i) => {
+      const isDone = checked.has(String(i + 1));
+      d.dataset.done = String(isDone);
+      if (i + 1 === current) d.setAttribute('aria-current', 'step');
+      else d.removeAttribute('aria-current');
+    });
+    if (prevBtn) prevBtn.disabled = current === 1;
+    if (nextBtn) {
+      nextBtn.textContent = current === cards.length ? 'Pronto' : 'Próximo passo';
+      nextBtn.disabled = current === cards.length;
+    }
+    try {
+      localStorage.setItem(STEP_KEY, String(current));
+    } catch {
+      // ignore storage errors
+    }
+    if (scroll && stepper) {
+      const top = stepper.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  if (stepsList && stepper && cards.length > 0) {
+    stepsList.setAttribute('data-stepper', 'true');
+    stepper.hidden = false;
+    let saved = 0;
+    try {
+      saved = Number(localStorage.getItem(STEP_KEY)) || 0;
+    } catch {
+      saved = 0;
+    }
+    const firstTodo = cards.findIndex((_, i) => !checked.has(String(i + 1))) + 1;
+    showStep(saved || firstTodo || 1);
+    dots.forEach((d, i) => d.addEventListener('click', () => showStep(i + 1, true)));
+    prevBtn?.addEventListener('click', () => showStep(current - 1, true));
+    nextBtn?.addEventListener('click', () => showStep(current + 1, true));
+    checkButtons.forEach((b) => b.addEventListener('click', () => showStep(current)));
+    resetBtn?.addEventListener('click', () => showStep(1));
+  }
+
+  // 4. Accordion toggle (shared for all .t-acc on the page)
+  document.querySelectorAll('.t-acc').forEach((acc) => {
+    const head = acc.querySelector('.t-acc-head');
+    head?.addEventListener('click', () => {
+      const open = acc.getAttribute('data-open') === 'true';
+      acc.setAttribute('data-open', String(!open));
+      head.setAttribute('aria-expanded', String(!open));
+    });
+  });
+</script>
+
+<style>
+  /* Um passo por vez: trilho de passos e botões */
+  .stepper {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .stepper__rail {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stepper__dot {
+    appearance: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out),
+      color var(--duration-quick) var(--ease-out);
+  }
+
+  .stepper__dot[data-done='true'] {
+    background: var(--accent-tint);
+    border-color: var(--accent-border);
+    color: var(--accent-ink);
+  }
+
+  .stepper__dot[aria-current='step'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .stepper__dot:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .stepper__buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .stepper__buttons .btn[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .steps-list[data-stepper='true'] > .step-card:not([data-active='true']) {
+    display: none;
+  }
+
+  @media (max-width: 520px) {
+    .stepper__buttons {
+      width: 100%;
+    }
+    .stepper__buttons .btn {
+      flex: 1;
+    }
+  }
+
+  .install-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 28px;
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .browser-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .browser-switch__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .progress-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 220px;
+    flex: 1;
+    max-width: 320px;
+  }
+
+  .progress-box__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .progress-box__count {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .progress-box__reset {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .progress-track {
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-subtle);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--accent-bright);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .step-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: clamp(20px, 3vw, 32px);
+    transition: border-color var(--duration-quick) var(--ease-out);
+  }
+
+  .step-card[data-done='true'] {
+    border-color: var(--accent-border);
+  }
+
+  .step-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .step-card__id {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    flex-shrink: 0;
+    transition:
+      background-color var(--duration-quick) var(--ease-out),
+      color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out);
+  }
+
+  .step-card[data-done='true'] .step-num {
+    background: var(--accent-tint);
+    border-color: var(--accent-border);
+    color: var(--accent-ink);
+  }
+
+  .step-action {
+    margin-top: 6px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    max-width: 62ch;
+    color: var(--ink-secondary);
+  }
+
+  .step-check-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-canvas);
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 12px 0 9px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      border-color var(--duration-quick) var(--ease-out),
+      background-color var(--duration-quick) var(--ease-out);
+  }
+
+  .step-check-btn[aria-checked='true'] {
+    background: var(--accent-tint);
+    border-color: var(--accent-border);
+  }
+
+  .step-check-btn[aria-checked='true'] .t-check {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .step-check-btn[aria-checked='true'] .t-check svg path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--check-draw) var(--check-ease) var(--check-delay);
+  }
+
+  .step-check-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    user-select: none;
+  }
+
+  .step-card[data-done='true'] .step-check-label {
+    color: var(--accent-ink);
+  }
+
+  .step-card__body {
+    margin-top: 22px;
+    padding-left: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step-inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .step-alt-link {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Copy address bar */
+  .copy-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 16px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+  }
+
+  .copy-bar__url {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .copy-btn {
+    min-width: 190px;
+  }
+
+  /* Visual frames (prints e ilustrações anotadas) */
+  .visual-frame {
+    position: relative;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: #1a1f24;
+  }
+
+  .visual-frame--ui {
+    background: var(--bg-canvas);
+    padding: 16px;
+  }
+
+  .visual-frame--shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .shot-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* Step 1 & 3 browser UI diagrams */
+  .mock-browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #202429;
+    border-radius: var(--radius-sm);
+    color: #e2e6ea;
+  }
+
+  .mock-browser-bar--focus {
+    flex-wrap: wrap;
+  }
+
+  .mock-dots {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .mock-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.24);
+  }
+
+  .mock-omnibox {
+    flex: 1;
+    min-width: 180px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: #13161a;
+    color: #adb6be;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .mock-omnibox--active {
+    color: #ffffff;
+    border: 2px solid var(--accent-bright);
+    background: #0d1419;
+  }
+
+  .mock-caret {
+    display: inline-block;
+    width: 2px;
+    height: 15px;
+    background: var(--accent-bright);
+  }
+
+  .mock-dl-trigger {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgb(0 168 132 / 0.2);
+    border: 2px solid var(--accent-bright);
+    color: #7ee7ca;
+    display: grid;
+    place-items: center;
+  }
+
+  .mock-dl-popover {
+    margin-top: 10px;
+    margin-left: auto;
+    max-width: 440px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mock-dl-title {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .mock-dl-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--accent-tint);
+    border: 1.5px solid var(--accent-border);
+  }
+
+  .mock-zip-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .mock-dl-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .mock-dl-info span {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .callout-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Step 2 extraction diagram */
+  .extract-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr);
+    align-items: center;
+    gap: 16px;
+  }
+
+  .extract-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .extract-col__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .context-menu {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 4px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .context-menu__item {
+    padding: 7px 10px;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .context-menu__item--focus {
+    background: var(--accent-tint);
+    border: 1.5px solid var(--accent-border);
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+
+  .callout-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .extract-arrow {
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+  }
+
+  .folder-tree {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .folder-tree__root {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .folder-tree__files {
+    list-style: none;
+    margin: 10px 0 0 8px;
+    padding: 0 0 0 14px;
+    border-left: 1.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+
+  .folder-tree__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .folder-tree__key code {
+    background: var(--accent-tint);
+    border-color: var(--accent-border);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  /* Step 5 expected extension card */
+  .expected-ext-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: #1f2429;
+    border: 1px solid #353d46;
+    color: #e9edef;
+  }
+
+  .expected-ext-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .expected-ext-card__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .expected-ext-card__top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.94rem;
+  }
+
+  .expected-ext-card__top span {
+    font-size: 0.8rem;
+    color: #9ba9b2;
+  }
+
+  .expected-ext-card__info p {
+    margin-top: 2px;
+    font-size: 0.83rem;
+    color: #b4c0c7;
+  }
+
+  .expected-ext-card__switch {
+    width: 38px;
+    height: 22px;
+    border-radius: 999px;
+    background: #7ab3ff;
+    padding: 3px;
+    display: inline-flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  .expected-ext-card__switch span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #102a4e;
+  }
+
+  /* Verify & Warning boxes (sem barra lateral isolada: borda completa + ícone) */
+  .verify-box,
+  .warn-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .verify-box {
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-ink);
+  }
+
+  .verify-box p {
+    color: var(--accent-ink);
+  }
+
+  .verify-box svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .warn-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-ink);
+  }
+
+  .warn-box p {
+    color: var(--warn-ink);
+  }
+
+  .warn-box svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Pronto card */
+  .ready-card {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    padding: clamp(22px, 3vw, 34px);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .ready-card__copy h3 {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    color: var(--accent-ink);
+  }
+
+  .ready-card__copy p {
+    margin-top: 10px;
+    color: #0b4a37;
+    max-width: 48ch;
+  }
+
+  .ready-card__actions {
+    margin-top: 18px;
+  }
+
+  .ready-card__shot {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: #efeae2;
+  }
+
+  .ready-card__shot img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Erros comuns */
+  .trouble-wrap {
+    margin-top: 44px;
+  }
+
+  .trouble-wrap h3 {
+    margin-bottom: 16px;
+  }
+
+  .acc-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .acc-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .acc-btn {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 18px 4px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .acc-body {
+    padding: 0 4px 18px;
+  }
+
+  .acc-body p {
+    max-width: 68ch;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 780px) {
+    .step-card__body {
+      padding-left: 0;
+    }
+    .extract-grid {
+      grid-template-columns: 1fr;
+    }
+    .extract-arrow {
+      transform: rotate(90deg);
+    }
+    .ready-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .step-card__head {
+      flex-direction: column;
+    }
+    .copy-bar {
+      padding: 12px;
+    }
+    .copy-btn {
+      width: 100%;
+    }
+  }
+</style>

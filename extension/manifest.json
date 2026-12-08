@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Figurinha com som",
+  "version": "1.0.0",
+  "description": "Crie e envie figurinhas com som no WhatsApp Web. Grátis, sem limite, tudo gerado no seu navegador. by fonck",
+  "homepage_url": "https://figurinhacomsom-fonck.vercel.app",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "permissions": ["scripting", "tabs"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Figurinha com som",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["lib.js", "panel.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

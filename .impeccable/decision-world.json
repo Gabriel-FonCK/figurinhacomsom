@@ -1,0 +1,44 @@
+{
+  "title": "Escolha o mundo visual do painel",
+  "question": "O sorteio escolheu \"Paredão\". Fique com ele, pegue a outra carta, o padrão da categoria, ou sorteie de novo.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Paredão",
+      "kicker": "THE ROLL",
+      "lineage": "Paredões e carros de som da cultura popular brasileira",
+      "thesis": "O painel vira a mesa do paredão: o som da figurinha aparece em barras de LED.",
+      "palette": ["#0d1a33", "#16294d", "#d7dde3", "#27e06a", "#ffb020", "#ff4848"],
+      "materials": ["pintura candy azul", "letras cromadas", "barras de LED segmentadas"],
+      "viewport": "Barra de cabeçalho azul candy com o destinatário em chip. À esquerda, a figurinha grande sobre a cartela transparente, ferramentas de imagem logo abaixo. À direita, o som em barras de LED (verde, âmbar, vermelho pelo volume), com o trecho aceso. Embaixo, um botão Enviar largo, aceso em verde.",
+      "risk": "Se o azul candy e a disciplina dos segmentos afrouxarem, cai no clichê de 'balada escura com neon'.",
+      "raised": []
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Álbum de figurinhas",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Álbuns de figurinhas de banca, com cromos numerados",
+      "thesis": "Cada figurinha nova ganha o seu cromo: o editor é a página do álbum.",
+      "palette": ["#0b7a43", "#ffd21f", "#1d3f9a", "#ffffff", "#10261a"],
+      "materials": ["cromo com borda branca recortada", "número do cromo", "papel brilhante"],
+      "viewport": "Cabeçalho verde com o destinatário. A prévia é um cromo numerado com borda branca e sombra de descolar. O som fica numa faixa abaixo, na mesma página. Enviar em amarelo forte.",
+      "risk": "É a referência mais óbvia para 'figurinha' no Brasil, e verde com amarelo pode soar como Copa ou política.",
+      "raised": []
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Padrão da categoria",
+    "thesis": "Painel com cara de parte do próprio WhatsApp, executado com capricho.",
+    "palette": ["#111b21", "#202c33", "#e9edef", "#00a884"],
+    "materials": ["tokens do WhatsApp Web", "cartões limpos"],
+    "viewport": "Painel no estilo das janelas do WhatsApp, verde nos botões, mídia e som em seções empilhadas.",
+    "risk": "Fica igual a todo mundo: some no meio da concorrência por definição."
+  },
+  "steer": true
+}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Do problema ao lançamento com agentes: o fluxo do Figurinha com som</title>
+<meta name="claude:search" content="Página que mostra, passo a passo, como uma ferramenta (uma extensão do Chrome) foi criada e lançada com vários agentes de IA e portões de aprovação humana. Tem uma linha do tempo com quem fez cada etapa, o que cada uma entregou, onde deu atrito, e uma segunda aba com um roteiro de entrevista para o ChatGPT otimizar os agentes. Visual claro, em cartões e cores por agente.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #fff; --ink: #1d2327; --muted: #5b676e; --line: #e2e0d8;
+    --voce: #7a4cd6; --claude: #b24a20; --agy: #1a68c2; --gpt: #05785a; --gate: #d9a400;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 80px; }
+  header h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -0.02em; }
+  header p { color: var(--muted); margin: 0; max-width: 62ch; }
+  .tabs { display: flex; gap: 6px; margin: 26px 0 22px; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-weight: 600; background: none; border: 0; padding: 10px 14px; cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+  .tabs button:focus-visible, .copy:focus-visible { outline: 3px solid #1f7ae0; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0 0 22px; font-size: 14px; color: var(--muted); }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .diamond { display: inline-block; width: 11px; height: 11px; background: var(--gate); transform: rotate(45deg) scale(.85); margin-right: 7px; vertical-align: -1px; }
+
+  .strip { display: flex; align-items: center; overflow-x: auto; padding: 4px 2px 14px; margin-bottom: 8px; scrollbar-width: thin; }
+  .strip .n { flex: none; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 14px; text-decoration: none; }
+  .strip .g { flex: none; width: 14px; height: 14px; background: var(--gate); transform: rotate(45deg) scale(.8); margin: 0 2px; }
+  .strip .l { flex: none; width: 22px; height: 2px; background: var(--line); }
+
+  ol.steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  ol.steps::before { content: ""; position: absolute; left: 17px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .step { position: relative; padding-left: 52px; margin-bottom: 18px; }
+  .step .num { position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: 700; display: grid; place-items: center; border: 3px solid var(--bg); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; }
+  .card h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
+  .who { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .card p { margin: 6px 0; }
+  .out { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--muted); }
+  .out b { color: var(--ink); }
+  .gate { margin-top: 10px; background: #fff6d6; border: 1px solid #efd77a; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; }
+  .friction { margin-top: 10px; background: #fdeee8; border: 1px solid #f0c9b9; border-radius: 10px; padding: 8px 12px; font-size: 14.5px; }
+  .state { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; margin-left: 8px; vertical-align: 2px; }
+  .state.ok { background: #dff3e8; color: #17613f; }
+  .state.now { background: #e1ecfb; color: #1b57a6; }
+  .state.next { background: #eee; color: #555; }
+
+  h2 { font-size: 22px; margin: 40px 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .grid .card h3 { font-size: 18px; }
+  .grid .card ul { margin: 6px 0 0; padding-left: 18px; }
+  .grid .card li { margin: 4px 0; }
+
+  .promptbox { background: #15191c; color: #e8ecee; border-radius: 14px; padding: 18px 18px 8px; position: relative; }
+  .promptbox pre { white-space: pre-wrap; word-wrap: break-word; margin: 0; font: 14px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; max-height: 560px; overflow: auto; padding-bottom: 12px; }
+  .copy { position: sticky; float: right; top: 0; font: inherit; font-weight: 700; font-size: 14px; background: #25d366; color: #05301c; border: 0; border-radius: 99px; padding: 8px 16px; cursor: pointer; margin: 0 0 8px 12px; }
+  .note { font-size: 14.5px; color: var(--muted); margin: 12px 2px 0; }
+  @media (prefers-reduced-motion: no-preference) { .card { transition: box-shadow .2s ease; } .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.06); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Do problema ao lançamento com agentes</h1>
+    <p>Como uma ferramenta nasceu, foi construída, revisada e preparada para o ar com vários agentes de IA trabalhando em sequência, e onde um humano aprovou cada passo que mexe no mundo de fora. O caso: a extensão <b>Figurinha com som</b>, do Gabriel FonCK (by fonck).</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">O fluxo</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2">Entrevista para o ChatGPT</button>
+  </div>
+
+  <section id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="legend">
+      <span><span class="dot" style="background:var(--voce)"></span>Você (o dono)</span>
+      <span><span class="dot" style="background:var(--claude)"></span>Claude Code</span>
+      <span><span class="dot" style="background:var(--agy)"></span>Antigravity</span>
+      <span><span class="dot" style="background:var(--gpt)"></span>ChatGPT</span>
+      <span><span class="diamond"></span>Portão: só segue com o ok do dono</span>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <a class="n" style="background:var(--voce)">1</a><span class="l"></span>
+      <a class="n" style="background:var(--claude)">2</a><span class="l"></span>
+      <a class="n" style="background:var(--claude)">3</a><span class="l"></span>
+      <a class="n" style="background:var(--claude)">4</a><span class="l"></span>
+      <span class="g"></span><span class="l"></span>
+      <a class="n" style="background:var(--claude)">5</a><span class="l"></span>
+      <a class="n" style="background:var(--agy)">6</a><span class="l"></span>
+      <a class="n" style="background:var(--claude)">7</a><span class="l"></span>
+      <span class="g"></span><span class="l"></span>
+      <a class="n" style="background:var(--claude)">8</a><span class="l"></span>
+      <a class="n" style="background:var(--gpt)">9</a>
+    </div>
+
+    <h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0">As nove etapas</h2>
+    <ol class="steps">
+      <li class="step">
+        <div class="num" style="background:var(--voce)">1</div>
+        <div class="card">
+          <div class="who" style="color:var(--voce)">Você · a dor<span class="state ok">feito</span></div>
+          <h3>Um problema real, dito em uma frase</h3>
+          <p>O celular do dono não estava no beta das figurinhas com som. As extensões que existiam cobravam por crédito. Daí o pedido: entender como a concorrente funciona e criar uma igual, sem limite.</p>
+          <div class="out"><b>Entrega:</b> o pedido e os prints da extensão concorrente.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--claude)">2</div>
+        <div class="card">
+          <div class="who" style="color:var(--claude)">Claude Code · análise<span class="state ok">feito</span></div>
+          <h3>Engenharia reversa da concorrente</h3>
+          <p>Com uma ferramenta de engenharia reversa conectada ao Claude (o MCP <i>rea</i>), ele abriu a extensão concorrente e descobriu o que ela faz por trás: como a figurinha com som é montada e enviada.</p>
+          <div class="out"><b>Entrega:</b> <code>ANALISE-SOUNDSTICKER.md</code>, com o mecanismo e os riscos.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--claude)">3</div>
+        <div class="card">
+          <div class="who" style="color:var(--claude)">Claude Code · construção<span class="state ok">feito</span></div>
+          <h3>O MVP e o teste de verdade</h3>
+          <p>Extensão do Chrome (MV3) com os codificadores escritos à mão: áudio vira Ogg/Opus e a imagem vira WebP, com o nome do pacote no EXIF. O envio usa os módulos do próprio WhatsApp Web. O dono carregou a extensão e <b>enviou uma figurinha real</b>.</p>
+          <div class="gate">◆ O dono testou no próprio Chrome e disse o que faltava: cortar e editar foto e áudio.</div>
+          <div class="out"><b>Entrega:</b> a extensão funcionando, com corte de imagem, forma de onda, volume, forma, contorno e legenda.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--claude)">4</div>
+        <div class="card">
+          <div class="who" style="color:var(--claude)">Claude Code + agentes de design<span class="state ok">feito</span></div>
+          <h3>Redesenho do painel com revisão independente</h3>
+          <p>A skill <i>impeccable</i> conduziu a crítica e o redesenho. Depois, um agente <b>revisor</b>, separado de quem construiu, avaliou o resultado e devolveu 8 correções e 2 regressões. Elas foram aplicadas, recapturadas e o veredito final foi "pode entregar". Um agente <b>documentador</b> registrou o sistema visual em <code>DESIGN.md</code>.</p>
+          <div class="gate">◆ O dono escolheu a direção visual na própria página (visual nativo do WhatsApp).</div>
+          <div class="out"><b>Entrega:</b> painel final, <code>PRODUCT.md</code>, <code>DESIGN.md</code>, capturas de revisão.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--claude)">5</div>
+        <div class="card">
+          <div class="who" style="color:var(--claude)">Claude Code · planejamento e repositório<span class="state ok">feito, só local</span></div>
+          <h3>Plano de lançamento e organização do repositório</h3>
+          <p>O Claude montou um plano detalhado (GitHub, site, deploy, ícone, assinatura, texto do post) e <b>perguntou</b> o que era decisão do dono: assinatura, endereço, mídia do tutorial, licença. Depois organizou o repositório (<code>extension/</code>, <code>site/</code>, <code>docs/</code>, script do zip, Release automática, README, licença MIT, privacidade) e escreveu o <b>brief</b> do site.</p>
+          <div class="gate">◆ O dono aprovou o plano e decidiu: assinatura editável, endereço figurinhacomsom-fonck.vercel.app, repositório público MIT.</div>
+          <div class="out"><b>Entrega:</b> repositório pronto no computador, <code>docs/ANTIGRAVITY.md</code> (brief, lista de aceite, modelo de relatório) e <code>AGENTS.md</code> (regras curtas).</div>
+          <div class="friction">Atrito: o zip saía com uma pasta dentro de outra, e o Chrome não achava o manifesto. Foi corrigido, com o manifesto na raiz do zip.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--agy)">6</div>
+        <div class="card">
+          <div class="who" style="color:var(--agy)">Antigravity · o site<span class="state ok">feito, relatório entregue</span></div>
+          <h3>Um segundo agente constrói o site a partir do brief</h3>
+          <p>O brief diz o que construir (hero que vai para o LinkedIn, tutorial de instalação em 5 passos à prova de erro, tutorial com a figurinha do Siu em vídeo, FAQ, créditos), com quais skills (direção, construção, movimento, revisão, humanização de texto) e o que ele <b>não pode</b> fazer: publicar, mexer na extensão, baixar mídia da internet, inventar número.</p>
+          <div class="out"><b>Entrega:</b> o site em Astro (página inicial, privacidade, tutorial de instalação, tutorial do Siu, FAQ, créditos), prints do painel e do Chrome, <code>DESIGN.md</code> do site e o <code>docs/RELATORIO-ANTIGRAVITY.md</code>. O relatório declara Lighthouse 100/100/100/100 no desktop e 95/100/100/100 no celular. Ainda não verificado de forma independente.</div>
+          <div class="friction">Atrito: o terminal do Antigravity não estava logado, e duas sessões ficaram escrevendo nos mesmos arquivos ao mesmo tempo. Uma parou por conta própria para não corromper o build, e o dono escolheu seguir pelo app.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--claude)">7</div>
+        <div class="card">
+          <div class="who" style="color:var(--claude)">Claude Code · revisão<span class="state now">agora</span></div>
+          <h3>O Claude revisa o relatório e o site</h3>
+          <p>O Antigravity entrega um relatório com o que fez, as decisões, as notas do Lighthouse e as pendências. O Claude confere o relatório contra o site de verdade (celular e desktop, lista de aceite) e devolve as melhorias.</p>
+          <div class="out"><b>Entrega:</b> lista de correções priorizada.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--gate);color:#2b2100">◆</div>
+        <div class="card">
+          <div class="who" style="color:#8a6a00">Você · portão de publicação<span class="state next">próximo</span></div>
+          <h3>Só com o seu ok o código vai para fora</h3>
+          <p>Criar o repositório público, enviar o código, marcar a versão 1.0.0 e fazer o deploy na Vercel são ações que ficam visíveis para o mundo. Os agentes têm essa proibição escrita nas regras e esperam o dono.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--claude)">8</div>
+        <div class="card">
+          <div class="who" style="color:var(--claude)">Claude Code · publicação<span class="state next">próximo</span></div>
+          <h3>GitHub, Release e Vercel</h3>
+          <p>Envio do código, Release v1.0.0 com o zip anexado pelo workflow, deploy em figurinhacomsom-fonck.vercel.app e conferência do download seguindo só o tutorial, num Chrome limpo.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <div class="num" style="background:var(--gpt)">9</div>
+        <div class="card">
+          <div class="who" style="color:var(--gpt)">ChatGPT · o texto do post<span class="state next">próximo</span></div>
+          <h3>O post de lançamento, na voz do dono</h3>
+          <p>O Claude deixou um prompt pronto para o ChatGPT escrever o post (LinkedIn, Instagram e WhatsApp) com a história verdadeira e regras para não soar como IA. O dono posta.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>O que o fluxo ensina</h2>
+    <p class="sub">Padrões que se repetem e valem para qualquer ferramenta que a gente queira lançar assim.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>O que funcionou</h3>
+        <ul>
+          <li><b>Quem constrói não revisa.</b> O revisor independente achou problemas que o construtor não via.</li>
+          <li><b>Brief + lista de aceite + modelo de relatório.</b> O segundo agente sabe o que é "pronto" e como devolver.</li>
+          <li><b>Regras curtas no <code>AGENTS.md</code>.</b> O que não pode fazer, escrito, e o agente parou sozinho diante do conflito.</li>
+          <li><b>Humano só nos portões</b> que mudam algo fora do computador.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Onde doeu</h3>
+        <ul>
+          <li>Ferramentas pedindo login ou confiança de pasta no meio do caminho.</li>
+          <li>Duas sessões de agentes no mesmo arquivo.</li>
+          <li>Um erro de empacotamento (zip) que só aparece quando a pessoa instala.</li>
+          <li>O contexto de uma conversa longa se esgota, e o trabalho precisa de resumo para continuar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Limites assumidos desde o início</h3>
+        <ul>
+          <li>Nenhum número inventado (downloads, "mais baixada").</li>
+          <li>Sem logo do WhatsApp, com aviso de que não há vínculo com a Meta.</li>
+          <li>Sem mídia baixada da internet sem fonte e crédito.</li>
+          <li>A extensão usa módulos internos do WhatsApp Web, o que é um risco declarado, para uso manual.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <h2 style="margin-top:0">Entrevista para o ChatGPT</h2>
+    <p class="sub">Cole o texto abaixo em uma conversa nova do ChatGPT. Ele vai entrevistar o dono, uma pergunta por vez, e no fim entregar as especificações dos agentes para o ciclo ficar repetível.</p>
+    <div class="promptbox">
+      <button class="copy" id="copy">Copiar</button>
+<pre id="prompt">Você vai ser meu entrevistador e arquiteto de agentes. Quero otimizar um ciclo em que vários agentes de IA transformam um problema meu em uma ferramenta lançada (código, site e post). Fale em português do Brasil, de forma direta, sem tom de propaganda.
+
+O CICLO QUE JÁ RODAMOS (caso: uma extensão do Chrome para criar figurinhas com som no WhatsApp Web)
+1. Eu descrevo a dor e mando referências (prints, concorrente).
+2. Claude Code analisa o concorrente com engenharia reversa e escreve um documento de análise.
+3. Claude Code constrói o MVP. Eu testo de verdade no meu Chrome e digo o que falta.
+4. Claude Code redesenha a interface com uma skill de design. Um agente revisor, separado de quem construiu, devolve correções. Um agente documentador registra o sistema visual (PRODUCT.md e DESIGN.md).
+5. Claude Code faz o plano de lançamento, me pergunta as decisões que são minhas (nome, endereço, licença, assinatura), organiza o repositório e escreve um brief para o site, com lista de aceite, regras curtas (AGENTS.md) e um modelo de relatório.
+6. O Antigravity (orquestrador com vários modelos e skills de design) constrói o site a partir do brief e escreve um relatório em .md.
+7. Claude Code revisa o relatório contra o site real e sugere melhorias.
+8. Só com o meu ok: repositório público no GitHub, Release e deploy na Vercel.
+9. Você (ChatGPT) escreve o post de lançamento na minha voz, a partir de um prompt pronto.
+
+O QUE DOEU
+- Ferramentas pedindo login ou confiança de pasta no meio do caminho.
+- Duas sessões de agentes escrevendo nos mesmos arquivos.
+- Um erro de empacotamento (zip com pasta dentro de pasta) que só apareceu quando eu instalei.
+- Conversas longas que estouram o contexto e precisam de resumo.
+- Eu não sabia, no começo, qual modelo ou qual esforço usar em cada etapa.
+
+O QUE FUNCIONOU
+- Quem constrói não revisa.
+- Brief + lista de aceite + modelo de relatório.
+- Regras curtas escritas, incluindo o que o agente não pode fazer (publicar, inventar número, baixar mídia).
+- Eu aprovando só os portões que mexem no mundo de fora.
+
+COMO CONDUZIR
+- Faça UMA pergunta por vez e espere minha resposta. Nada de lista de perguntas.
+- Quando minha resposta for vaga, peça um exemplo concreto do que aconteceu.
+- Faça de 12 a 15 perguntas, nesta ordem de temas: objetivo do ciclo e para quem é (vou apresentar para o CEO da OpenBot); o que quero que seja repetível; o papel de cada agente; onde eu quero (e onde não quero) ser o portão humano; como os agentes passam trabalho um para o outro (brief, relatório); critérios de "pronto"; como revisar sem o construtor se auto-aprovar; escolha de modelo e esforço por etapa; custo e tempo; falhas que já vi e como evitar; segurança e publicação; como medir se o ciclo melhorou (sem inventar números); o que deve virar template.
+- Não invente dados sobre mim nem sobre o projeto. Se faltar informação, pergunte.
+- Resuma em uma linha o que entendeu antes de cada nova pergunta.
+
+AO FINAL (depois da última pergunta), entregue:
+1. O ciclo otimizado, em etapas numeradas, com quem faz, o que entrega e onde está o portão humano.
+2. A especificação de cada agente: função, o que recebe, o que devolve, o que não pode fazer e um prompt de sistema curto.
+3. Os modelos de documento de passagem: brief, lista de aceite e relatório final.
+4. Uma lista dos 5 maiores riscos do ciclo e a regra que previne cada um.
+5. Um checklist de 10 itens para começar uma ferramenta nova usando o ciclo.
+
+Comece agora com a primeira pergunta.</pre>
+    </div>
+    <p class="note">Dica: responda por voz ou em frases curtas. Quando o ChatGPT terminar, traga a resposta de volta para o Claude, que transforma as especificações em skills e regras (AGENTS.md) do próximo projeto.</p>
+  </section>
+</div>
+
+<script>
+  const tabs = [...document.querySelectorAll('[role=tab]')]
+  const show = (i) => tabs.forEach((t, k) => {
+    t.setAttribute('aria-selected', k === i)
+    document.getElementById(t.getAttribute('aria-controls')).hidden = k !== i
+  })
+  tabs.forEach((t, i) => (t.onclick = () => show(i)))
+  document.getElementById('copy').onclick = async (e) => {
+    const b = e.currentTarget
+    try {
+      await navigator.clipboard.writeText(document.getElementById('prompt').textContent)
+      b.textContent = 'Copiado'
+    } catch {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('prompt'))
+      getSelection().removeAllRanges(); getSelection().addRange(r)
+      b.textContent = 'Selecionado: Ctrl+C'
+    }
+    setTimeout(() => (b.textContent = 'Copiar'), 2500)
+  }
+</script>
+</body>
+</html>

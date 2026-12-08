@@ -1,0 +1,22 @@
+{
+  "name": "figurinha-com-som-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node ../scripts/build-zip.mjs",
+    "prebuild": "node ../scripts/build-zip.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "@vercel/analytics": "^1.5.0",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

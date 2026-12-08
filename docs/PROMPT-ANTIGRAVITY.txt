@@ -1,0 +1,15 @@
+Você vai construir o site da extensão "Figurinha com som" em site/, neste repositório.
+
+Leia primeiro, nesta ordem: AGENTS.md, docs/ANTIGRAVITY.md (o brief completo; a seção 0 vale mais que o resto), README.md, PRODUCT.md, DESIGN.md e CHANGELOG.md.
+
+Siga o brief à risca: stack da seção 6, página da seção 7, skills da seção 4 nesta ordem (ui-ux-pro-max para a direção, gravando em site/DESIGN.md; design-taste-frontend para construir; emil e transitions-dev para o movimento; impeccable para revisar; humanizer para todos os textos).
+
+O que mais importa:
+1. O tutorial de instalação em 5 passos precisa ser à prova de erro, para a pessoa mais detalhista.
+2. O hero precisa ter visual de altíssimo nível, porque vai para o post do LinkedIn. Ele usa a figurinha animada do Siu (site/src/assets/tutorial/siu-figurinha.webp) e o som siu-som.ogg, que toca só com clique.
+
+Não mexa em extension/. Não faça push, não crie repositório e não faça deploy. Não baixe mídia da internet. O que faltar (créditos do vídeo, print do celular, LinkedIn) vira espaço reservado marcado e pendência.
+
+Antes de dar por pronto, rode a lista de aceite da seção 9 no navegador, em 360, 768 e 1440 px.
+
+No fim, escreva docs/RELATORIO-ANTIGRAVITY.md no modelo da seção 11.

@@ -1,0 +1,34 @@
+# dependências e builds
+node_modules/
+dist/
+site/dist/
+site/.astro/
+.vercel/
+
+# o zip é gerado no build (scripts/build-zip.mjs); a Release leva a cópia oficial
+site/public/download/*.zip
+
+# segredos e coisas locais
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db
+
+# estado local do Impeccable (as capturas de revisão ficam fora do repositório)
+.impeccable/hook.cache.json
+.impeccable/wait.out
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+
+# skills de terceiros copiadas só para o Antigravity local
+.agents/skills/
+
+.vercel
+.env*
+
+unslop/
+brag-output/work/

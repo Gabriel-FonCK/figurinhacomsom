@@ -1,0 +1,127 @@
+---
+import { getReleaseInfo } from '../utils/release';
+
+const release = getReleaseInfo();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer__top">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <img src="/favicon.svg" width="32" height="32" alt="" loading="lazy" />
+        <span>Figurinha com som</span>
+      </div>
+      <p class="footer__author">
+        Feito por <a href={release.githubProfileUrl} target="_blank" rel="noopener noreferrer">Gabriel FonCK</a> (by fonck). Código aberto sob licença MIT.
+      </p>
+    </div>
+
+    <nav class="footer__links" aria-label="Links do rodapé">
+      <a href={release.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={release.releasesUrl} target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href={release.licenseUrl} target="_blank" rel="noopener noreferrer">Licença MIT</a>
+      <a href="/privacidade">Privacidade</a>
+      <!-- LinkedIn do autor: adicionar o link aqui quando existir (pendente em site/src/assets/tutorial/CREDITOS.md) -->
+    </nav>
+  </div>
+
+  <div class="wrap footer__legal">
+    <p>
+      Imagem do exemplo: Cristiano Ronaldo. Usada só como demonstração no tutorial, sem vínculo com ele.
+    </p>
+    <p>
+      Projeto independente. WhatsApp é marca da Meta Platforms, Inc.; este projeto não é afiliado.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding-block: 44px 52px;
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .footer__logo img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .footer__author {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .footer__author a {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    font-size: 0.92rem;
+  }
+
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-secondary);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--duration-quick) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .footer__links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+  }
+
+  .footer__pending {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+  }
+
+  .footer__legal {
+    padding-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .footer__legal p {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prévia do painel</title>
+<style>
+  /* Fundo que imita o WhatsApp Web, só para ver o painel no lugar certo. ?light para o tema claro, ?closed para começar fechado. */
+  html { height: 100%; background: #0b141a; }
+  html:has(body.light) { background: #efeae2; }
+  body { margin: 0; height: 100%; display: grid; grid-template-columns: minmax(280px, 30%) 1fr; font-family: "Segoe UI", sans-serif; color-scheme: dark; }
+  body.light { color-scheme: light; }
+  .list { background: #111b21; border-right: 1px solid #222d34; }
+  .chat { background: #0b141a; }
+  .light .list { background: #fff; border-color: #e9edef; }
+  .light .chat { background: #efeae2; }
+  .item { height: 72px; border-bottom: 1px solid #222d34; margin-left: 76px; }
+  .light .item { border-color: #e9edef; }
+</style>
+</head>
+<body>
+<div class="list"><div class="item"></div><div class="item"></div><div class="item"></div><div class="item"></div></div>
+<div class="chat"></div>
+<script>
+  const q = new URLSearchParams(location.search)
+  if (q.has('light')) document.body.classList.add('light')
+  // o painel lê o tema por prefers-color-scheme fora do WhatsApp; aqui forçamos pelo parâmetro
+  const mm = window.matchMedia
+  window.matchMedia = (s) => (s.includes('prefers-color-scheme: dark') ? { matches: !q.has('light'), addEventListener() {} } : mm.call(window, s))
+</script>
+<script src="../extension/lib.js"></script>
+<script>
+  // ?wa simula o WhatsApp: destinatário e envio falsos, para ver os estados de envio e sucesso
+  if (q.has('wa')) {
+    window.__figSomFakeWA = true
+    Object.assign(window.FigSom, {
+      missingModules: () => [],
+      activeChat: () => ({ formattedTitle: q.get('nome') || 'Gabriel Fonseca', contact: {} }), // ?nome= troca o destinatário falso
+      sendSoundSticker: () => new Promise((ok) => setTimeout(ok, 1200)),
+    })
+  }
+</script>
+<script src="../extension/panel.js"></script>
+<script>
+  if (!q.has('closed')) window.__figSom.open()
+  // ?demo carrega os arquivos de teste da pasta Teste, como se tivessem sido soltos na gaveta.
+  // ?img=caminho&audio=caminho troca os arquivos (relativos a esta página), por exemplo
+  // ?wa&img=../site/src/assets/tutorial/cr7.jpg&audio=../site/src/assets/tutorial/siuuu.mp3 para gravar o tutorial.
+  if (q.has('demo') || q.has('img') || q.has('audio')) (async () => {
+    const get = async (p) => {
+      const blob = await (await fetch(p)).blob()
+      return new File([blob], decodeURIComponent(p.split('/').pop()), { type: blob.type })
+    }
+    const dt = new DataTransfer()
+    const img = q.get('img') ?? (q.has('demo') ? '../../fez%20dnv.jpg' : null)
+    const audio = q.get('audio') ?? (q.has('demo') ? '../../ele-fezz-de-novo-incansavel.mp3' : null)
+    if (img) dt.items.add(await get(img))
+    if (audio) dt.items.add(await get(audio))
+    document.getElementById('figsom-host').shadowRoot.getElementById('drawer').dispatchEvent(new DragEvent('drop', { dataTransfer: dt, bubbles: true, cancelable: true }))
+  })()
+</script>
+</body>
+</html>

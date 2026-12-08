@@ -1,0 +1,98 @@
+:root {
+  /* Surfaces (modo claro editorial quente) */
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f1ec;
+  --bg-hover: #eae8e1;
+  --border: #e4e2da;
+  --border-strong: #cbc8be;
+
+  /* Ink */
+  --ink: #111b21;
+  --ink-secondary: #3b4a54;
+  --ink-muted: #54656f;
+
+  /* Accent (família verde da extensão, contraste AA >= 5.3:1) */
+  --accent: #007a5e;
+  --accent-hover: #00634b;
+  --accent-bright: #00a884;
+  --accent-tint: #e7f7f1;
+  --accent-border: #9edbc5;
+  --accent-ink: #065f46;
+  --on-accent: #ffffff;
+
+  /* Stage (conversa escura no hero e molduras de destaque) */
+  --stage-bg: #0b141a;
+  --stage-chrome: #1f2c34;
+  --stage-bubble-in: #202c33;
+  --stage-bubble-out: #005c4b;
+  --stage-ink: #e9edef;
+  --stage-muted: #9ba9b2;
+  --stage-line: #2a3942;
+
+  /* Semantic */
+  --warn-bg: #fef7ec;
+  --warn-border: #eed09b;
+  --warn-ink: #7a4804;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
+
+  /* Layout */
+  --wrap-max: 1160px;
+  --wrap-pad: clamp(20px, 4vw, 40px);
+  --section-pad: clamp(64px, 8vw, 108px);
+  --header-h: 68px;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Elevation (apenas em elementos que flutuam ou são o palco central) */
+  --shadow-stage: 0 24px 64px -20px rgb(11 20 26 / 0.28), 0 4px 16px -4px rgb(11 20 26 / 0.12);
+  --shadow-card: 0 1px 2px rgb(17 27 33 / 0.04), 0 8px 24px -12px rgb(17 27 33 / 0.08);
+  --shadow-btn: 0 1px 2px rgb(0 80 62 / 0.24), 0 6px 16px -6px rgb(0 122 94 / 0.34);
+
+  /* Motion tokens (emil + transitions-dev) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-press: 140ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-enter: 520ms;
+
+  /* transitions-dev: Tabs sliding (16) */
+  --tabs-dur: 250ms;
+  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tabs-text-muted: #54656f;
+  --tabs-text-active: #111b21;
+  --tabs-bar-bg: #ebe9e2;
+  --tabs-pill-bg: #ffffff;
+
+  /* transitions-dev: Accordion (21) */
+  --acc-expand: 250ms;
+  --acc-collapse: 220ms;
+  --acc-chevron: 250ms;
+  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* transitions-dev: Checkbox check (25) */
+  --check-box: 150ms;
+  --check-draw: 320ms;
+  --check-delay: 40ms;
+  --check-uncheck: 150ms;
+  --check-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* transitions-dev: Icon swap (09) */
+  --icon-swap-dur: 220ms;
+  --icon-swap-blur: 2px;
+  --icon-swap-start-scale: 0.35;
+  --icon-swap-ease: ease-in-out;
+}

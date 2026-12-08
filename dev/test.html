@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Teste dos codificadores</title></head>
+<body>
+<pre id="out">rodando…</pre>
+<script src="../extension/lib.js"></script>
+<script>
+// Gera Ogg + WebP com os arquivos de teste e decodifica de volta para conferir. Inclui um vídeo WebM gerado aqui.
+const F = window.FigSom
+const file = async (path, type) => new File([await (await fetch(path)).blob()], path.split('/').pop(), { type })
+const tag = async (blob, n = 4, at = 0) => String.fromCharCode(...new Uint8Array(await blob.slice(at, at + n).arrayBuffer()))
+const frameCount = async (blob) => {
+  const dec = new ImageDecoder({ data: await blob.arrayBuffer(), type: 'image/webp' })
+  await dec.tracks.ready
+  return { animated: dec.tracks.selectedTrack.animated, frames: dec.tracks.selectedTrack.frameCount }
+}
+
+// WebM de 3 s: quadrado colorido girando + tom de 440 Hz (simula um vídeo com som)
+async function makeVideo() {
+  const c = document.createElement('canvas'); c.width = 640; c.height = 360
+  const g = c.getContext('2d')
+  const ac = new AudioContext(); const osc = ac.createOscillator(); const dest = ac.createMediaStreamDestination()
+  osc.frequency.value = 440; osc.connect(dest); osc.start()
+  const stream = new MediaStream([...c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()])
+  const rec = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8,opus' })
+  const chunks = []; rec.ondataavailable = (e) => chunks.push(e.data)
+  const t0 = performance.now(); let raf
+  const paint = () => { const t = (performance.now() - t0) / 1000; g.fillStyle = '#123'; g.fillRect(0, 0, 640, 360); g.save(); g.translate(320, 180); g.rotate(t * 2); g.fillStyle = `hsl(${t * 120} 80% 55%)`; g.fillRect(-80, -80, 160, 160); g.restore(); raf = requestAnimationFrame(paint) }
+  paint(); rec.start(100)
+  await new Promise((ok) => setTimeout(ok, 3000))
+  rec.stop(); await new Promise((ok) => (rec.onstop = ok)); cancelAnimationFrame(raf); osc.stop(); ac.close()
+  return new File(chunks, 'teste.webm', { type: 'video/webm' })
+}
+
+window.results = (async () => {
+  const r = {}
+  const mp3 = await file('../../ele-fezz-de-novo-incansavel.mp3', 'audio/mpeg')
+  const jpg = await file('../../fez dnv.jpg', 'image/jpeg')
+
+  // áudio com volume e fades
+  const buf = await F.decodeAudio(mp3)
+  r.mp3Seconds = +buf.duration.toFixed(2)
+  const seconds = 4.2
+  const ogg = await F.makeOgg(buf, 1.5, seconds, { gain: 1.5, fadeIn: 0.4, fadeOut: 0.6 })
+  const back = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(await ogg.arrayBuffer())
+  const d = back.getChannelData(0)
+  const rms = (a, b) => Math.sqrt(d.slice(a, b).reduce((s, x) => s + x * x, 0) / (b - a))
+  r.ogg = { bytes: ogg.size, magic: await tag(ogg), decodedSeconds: +back.duration.toFixed(3), expected: seconds,
+    rmsFirst20ms: +rms(0, 960).toFixed(4), rmsMiddle: +rms(d.length / 2 - 4800, d.length / 2 + 4800).toFixed(4), rmsLast20ms: +rms(d.length - 960, d.length).toFixed(4) }
+
+  // imagem enquadrada: zoom, deslocamento, giro, redonda com contorno, legenda
+  const img = await createImageBitmap(jpg)
+  const look = { caption: { text: 'FEZ DNV', top: true }, view: { zoom: F.coverZoom(img, 90), x: 0.05, y: 0, rot: 90, flip: true, shape: 'circle', border: true } }
+  const s = await F.staticWebp(img, look, { name: 'Teste', publisher: 'eu' })
+  const sb = await createImageBitmap(s.webp)
+  const px = new OffscreenCanvas(512, 512).getContext('2d'); px.drawImage(sb, 0, 0)
+  r.staticWebp = { bytes: s.webp.size, w: sb.width, h: sb.height, hasExif: (await s.webp.text()).includes('sticker-pack-name'),
+    cornerAlpha: px.getImageData(5, 5, 1, 1).data[3], centerAlpha: px.getImageData(256, 256, 1, 1).data[3], edgeIsWhite: [...px.getImageData(256, 4, 1, 1).data].join(',') }
+  window.blobs = { ogg, staticWebp: s.webp }
+
+  // vídeo: quadros do trecho + som do próprio vídeo
+  const vid = await makeVideo()
+  const vstill = await F.videoStill(vid, 0.5)
+  const vbuf = await F.decodeAudio(vid)
+  const frames = await F.videoFrames(vid, 0.5, 2)
+  const va = await F.animatedWebp(frames, { view: { shape: 'rounded', zoom: F.coverZoom(vstill.still) } }, { name: 'Teste' })
+  const vogg = await F.makeOgg(vbuf, 0.5, 2, {})
+  r.video = { webmBytes: vid.size, audioSeconds: +vbuf.duration.toFixed(2), framesCaptured: frames.length, webp: { bytes: va.webp.size, side: va.side, ...(await frameCount(va.webp)) }, oggBytes: vogg.size }
+  window.blobs.videoWebp = va.webp
+
+  r.peaks = F.peaks(buf, 100).length
+  document.getElementById('out').textContent = JSON.stringify(r, null, 2)
+  return r
+})().catch((e) => (document.getElementById('out').textContent = 'ERRO: ' + e.stack, { error: String(e.stack) }))
+</script>
+</body>
+</html>

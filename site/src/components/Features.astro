@@ -1,0 +1,125 @@
+---
+const features = [
+  {
+    title: 'Vídeo e GIF viram figurinha animada',
+    desc: 'Solte MP4, WebM, GIF ou WebP animado na gaveta. Vídeo sem outro áudio usa o próprio som.',
+  },
+  {
+    title: 'Corte na forma de onda',
+    desc: 'Arraste as alças verdes ou use as setas do teclado para cortar trechos de até 10 segundos.',
+  },
+  {
+    title: 'Volume e transições suaves',
+    desc: 'Ajuste o volume de 0 a 200% e ligue Entrada suave ou Saída suave no som.',
+  },
+  {
+    title: 'Forma, contorno e legenda',
+    desc: 'Escolha Quadrado, Arredondado ou Redondo, ligue o contorno branco e escreva texto em cima ou embaixo.',
+  },
+  {
+    title: 'Pacote com nome e autor',
+    desc: 'Troque o nome do pacote e o autor que aparecem quando alguém toca na figurinha no WhatsApp.',
+  },
+  {
+    title: 'Baixar sem enviar',
+    desc: 'Prefere só salvar os arquivos? O botão Baixar gera figurinha.webp e som.ogg direto no seu computador.',
+  },
+];
+---
+
+<section class="section features" id="recursos" aria-labelledby="recursos-titulo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="recursos-titulo">O que dá para fazer</h2>
+      <p>Os recursos da versão 1.0.0, direto na gaveta do WhatsApp Web.</p>
+    </div>
+
+    <div class="features-layout">
+      <figure class="features-shot">
+        <img
+          src="/media/tutorial/passo-3-poster.webp"
+          width="460"
+          height="840"
+          loading="lazy"
+          decoding="async"
+          alt="A gaveta da extensão aberta no WhatsApp Web, com a figurinha do Siu e a forma de onda do som já cortada"
+        />
+        <figcaption>A gaveta do painel, com o som cortado na forma de onda.</figcaption>
+      </figure>
+
+      <ul class="features-list">
+        {features.map((f) => (
+          <li>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+
+  .features-shot {
+    margin: 0;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  .features-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-stage);
+  }
+
+  .features-shot figcaption {
+    margin-top: 12px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .features-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .features-list li {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 8px;
+  }
+
+  .features-list h3 {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  }
+
+  .features-list p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    max-width: 52ch;
+  }
+
+  @media (max-width: 820px) {
+    .features-layout {
+      grid-template-columns: 1fr;
+    }
+    .features-shot {
+      position: static;
+      max-width: 300px;
+    }
+  }
+</style>

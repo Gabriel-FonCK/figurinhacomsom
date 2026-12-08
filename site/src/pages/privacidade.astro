@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { getReleaseInfo } from '../utils/release';
+
+const release = getReleaseInfo();
+---
+
+<BaseLayout
+  title="Privacidade | Figurinha com som"
+  description="Política de privacidade da extensão Figurinha com som e do site figurinhacomsom-fonck.vercel.app. Sem servidor, sem cadastro e sem coleta de dados."
+  canonicalPath="/privacidade"
+>
+  <article class="section privacy">
+    <div class="wrap privacy__inner">
+      <a class="privacy__back" href="/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+        <span>Voltar para a página inicial</span>
+      </a>
+
+      <h1>Privacidade</h1>
+      <p class="privacy__updated">Última atualização: 8 de dezembro de 2026.</p>
+
+      <section class="privacy__section" aria-labelledby="priv-ext">
+        <h2 id="priv-ext">A extensão</h2>
+
+        <p>
+          <strong>Não coleta nada.</strong> A extensão Figurinha com som não tem servidor, não tem conta, não usa analytics e não guarda dados fora do seu navegador.
+        </p>
+
+        <p>
+          <strong>Onde as coisas acontecem.</strong> As imagens, os vídeos e os áudios que você solta no painel são lidos e convertidos no próprio navegador. A figurinha (WebP) e o som (Ogg/Opus) são montados no seu computador.
+        </p>
+
+        <p>
+          <strong>O que sai do seu computador.</strong> Só a figurinha e o som, e só quando você clica em enviar. Eles vão pelo próprio WhatsApp Web, para a conversa que aparece no rodapé do painel, do mesmo jeito que qualquer figurinha que você envia por lá. A extensão não faz nenhuma outra requisição de rede.
+        </p>
+
+        <p>
+          <strong>O que fica guardado.</strong> No <code>localStorage</code> do WhatsApp Web, no seu navegador, ficam só o nome e o autor do pacote, e só se você mudar o padrão. Para apagar, clique em <strong>Restaurar padrão</strong> no Pacote ou limpe os dados do site <code>web.whatsapp.com</code>.
+        </p>
+
+        <h3>Permissões que a extensão pede</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Permissão</th>
+                <th>Para quê</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>https://web.whatsapp.com/*</code></td>
+                <td>Colocar o painel na página do WhatsApp Web. A extensão não roda em nenhum outro site.</td>
+              </tr>
+              <tr>
+                <td><code>scripting</code></td>
+                <td>Abrir o painel quando você clica no ícone da extensão.</td>
+              </tr>
+              <tr>
+                <td><code>tabs</code></td>
+                <td>Achar a aba do WhatsApp Web (ou abrir uma) quando você clica no ícone.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          O código é aberto. Você pode conferir tudo isso em{' '}
+          <a href={release.extensionCodeUrl} target="_blank" rel="noopener noreferrer">extension/ no GitHub</a>.
+        </p>
+      </section>
+
+      <section class="privacy__section" aria-labelledby="priv-site">
+        <h2 id="priv-site">O site</h2>
+        <p>
+          O site <code>figurinhacomsom-fonck.vercel.app</code> usa o Vercel Web Analytics para contar visitas e cliques em "Baixar". Ele não usa cookies e não identifica quem visita. O site não tem formulário nem login.
+        </p>
+      </section>
+
+      <section class="privacy__section" aria-labelledby="priv-contato">
+        <h2 id="priv-contato">Contato</h2>
+        <p>
+          Dúvidas ou problemas: abra uma issue em{' '}
+          <a href={release.issuesUrl} target="_blank" rel="noopener noreferrer">github.com/Gabriel-FonCK/figurinhacomsom/issues</a>.
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .privacy__inner {
+    max-width: 760px;
+  }
+
+  .privacy__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+
+  .privacy__back:hover {
+    text-decoration: underline;
+  }
+
+  .privacy__updated {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .privacy__section {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .privacy__section h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  }
+
+  .privacy__section h3 {
+    margin-top: 8px;
+    font-size: 1.08rem;
+  }
+
+  .privacy__section p {
+    line-height: 1.65;
+    max-width: 65ch;
+  }
+
+  .privacy__section a {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.93rem;
+  }
+
+  th,
+  td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  th {
+    background: var(--bg-subtle);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  td {
+    color: var(--ink-secondary);
+  }
+</style>

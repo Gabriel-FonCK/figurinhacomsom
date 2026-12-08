@@ -1,0 +1,510 @@
+---
+import { getReleaseInfo } from '../utils/release';
+
+const release = getReleaseInfo();
+---
+
+<section class="hero" data-enter>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <h1 class="enter-lead">
+        Figurinha com som no WhatsApp. Pelo computador, de graça.
+      </h1>
+
+      <p class="hero__sub enter-sub">
+        Extensão do Chrome para criar figurinhas com som e enviar pelo WhatsApp Web, direto do computador.
+      </p>
+
+      <div class="hero__actions enter-actions">
+        <a
+          class="btn btn--primary"
+          href={release.downloadHref}
+          download="figurinha-com-som.zip"
+          data-track-download="hero"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+          </svg>
+          <span>Baixar grátis</span>
+          <span class="btn-meta tnum">ZIP · {release.zipSizeKb} KB</span>
+        </a>
+
+        <a
+          class="btn btn--secondary"
+          href={release.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>Ver o código no GitHub</span>
+        </a>
+      </div>
+
+      <p class="hero__alt-dl enter-actions">
+        Versão <span class="tnum">v{release.version}</span> · Chrome, Edge e Brave ·
+        <a href={release.releasesUrl} target="_blank" rel="noopener noreferrer">Baixar pelas Releases</a>
+      </p>
+
+      <ul class="hero__facts enter-facts" aria-label="Características principais">
+        <li>Grátis e sem limite</li>
+        <li>Sem cadastro</li>
+        <li>Código aberto</li>
+        <li>Feito no seu navegador</li>
+      </ul>
+    </div>
+
+    <div class="hero__stage-wrap enter-stage">
+      <div class="sheet" role="region" aria-label="Demonstração interativa da figurinha com som">
+        <p class="sheet__label">Figurinha de exemplo · Siu · 6 s</p>
+
+        <button
+          type="button"
+          class="sticker-card"
+          id="hero-sticker-btn"
+          aria-pressed="false"
+        >
+          <span class="sticker-object">
+            <span class="sticker-media">
+              <img
+                id="hero-sticker-img"
+                src="/media/siu-poster.webp"
+                data-anim="/media/siu-figurinha.webp"
+                data-still="/media/siu-poster.webp"
+                width="320"
+                height="320"
+                alt="Figurinha animada do Siu comemorando"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </span>
+            <span class="sticker-flap" aria-hidden="true"></span>
+          </span>
+
+          <span class="sound-pill" aria-live="polite">
+            <span class="sound-bars" aria-hidden="true">
+              <span class="bar bar-1"></span>
+              <span class="bar bar-2"></span>
+              <span class="bar bar-3"></span>
+              <span class="bar bar-4"></span>
+            </span>
+            <span class="sound-pill__label" id="hero-sound-label">Toque para ouvir</span>
+            <span class="sound-pill__time tnum" id="hero-sound-time">0:06</span>
+            <span class="sound-progress" aria-hidden="true">
+              <span class="sound-progress__fill" id="hero-sound-fill"></span>
+            </span>
+          </span>
+        </button>
+
+        <audio id="hero-siu-audio" preload="none">
+          <source src="/media/siu-som.ogg" type="audio/ogg; codecs=opus" />
+          <source src="/media/siu-som.m4a" type="audio/mp4" />
+        </audio>
+      </div>
+
+      <p class="hero__stage-note">
+        O som só toca quando você clica. Figurinha animada e áudio de <span class="tnum">29 KB</span>, gerados pela própria extensão.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById('hero-sticker-btn') as HTMLButtonElement | null;
+  const audio = document.getElementById('hero-siu-audio') as HTMLAudioElement | null;
+  const label = document.getElementById('hero-sound-label');
+  const timeEl = document.getElementById('hero-sound-time');
+  const fill = document.getElementById('hero-sound-fill') as HTMLElement | null;
+  const img = document.getElementById('hero-sticker-img') as HTMLImageElement | null;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function fmtSec(sec: number) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function loadAnimatedSticker() {
+    if (!img || !img.dataset.anim || img.getAttribute('src') === img.dataset.anim) return;
+    const pre = new Image();
+    pre.src = img.dataset.anim;
+    const apply = () => {
+      if (img && img.dataset.anim) img.src = img.dataset.anim;
+    };
+    if (pre.decode) {
+      pre.decode().then(apply).catch(apply);
+    } else {
+      pre.onload = apply;
+    }
+  }
+
+  // Upgrade to the 42-frame animated WebP after initial paint so LCP stays fast on mobile
+  if (!reduceMotion.matches) {
+    const startUpgrade = () => {
+      if ('requestIdleCallback' in window) {
+        (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(
+          loadAnimatedSticker,
+          { timeout: 500 }
+        );
+      } else {
+        setTimeout(loadAnimatedSticker, 150);
+      }
+    };
+    if (document.readyState === 'complete') startUpgrade();
+    else window.addEventListener('load', startUpgrade, { once: true });
+  }
+
+  let rafId = 0;
+
+  function setPlayingState(playing: boolean) {
+    if (!btn || !label) return;
+    btn.dataset.playing = playing ? 'true' : 'false';
+    btn.setAttribute('aria-pressed', String(playing));
+    label.textContent = playing ? 'Tocando… parar' : 'Toque para ouvir';
+    if (!playing && timeEl) {
+      const total = audio && Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 6;
+      timeEl.textContent = fmtSec(total);
+    }
+
+    if (img) {
+      if (playing) {
+        loadAnimatedSticker();
+      } else if (reduceMotion.matches && img.dataset.still) {
+        img.src = img.dataset.still;
+      }
+    }
+
+    if (!playing) {
+      cancelAnimationFrame(rafId);
+      if (fill) fill.style.transform = 'scaleX(0)';
+    }
+  }
+
+  function updateProgress() {
+    if (!audio || audio.paused || !fill) return;
+    const total = audio.duration > 0 ? audio.duration : 6;
+    const ratio = Math.min(1, audio.currentTime / total);
+    fill.style.transform = `scaleX(${ratio})`;
+    if (timeEl) {
+      timeEl.textContent = `${fmtSec(audio.currentTime)} / ${fmtSec(total)}`;
+    }
+    rafId = requestAnimationFrame(updateProgress);
+  }
+
+  btn?.addEventListener('click', async () => {
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      audio.currentTime = 0;
+      setPlayingState(false);
+      return;
+    }
+
+    try {
+      audio.currentTime = 0;
+      await audio.play();
+      setPlayingState(true);
+      updateProgress();
+    } catch {
+      setPlayingState(false);
+    }
+  });
+
+  audio?.addEventListener('ended', () => {
+    setPlayingState(false);
+  });
+
+  audio?.addEventListener('pause', () => {
+    if (btn?.dataset.playing === 'true') {
+      setPlayingState(false);
+    }
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(36px, 5.5vw, 72px) clamp(48px, 6vw, 80px);
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 68px);
+  }
+
+  .hero__sub {
+    margin-top: 20px;
+    font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+    line-height: 1.55;
+    max-width: 48ch;
+    color: var(--ink-secondary);
+  }
+
+  .hero__actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero__alt-dl {
+    margin-top: 14px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .hero__alt-dl a {
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .hero__facts {
+    margin: 28px 0 0;
+    padding: 20px 0 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .hero__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero__facts li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    flex-shrink: 0;
+  }
+
+
+  /* Folha de figurinha: o objeto é a figurinha, o resto é papel quieto */
+  .hero__stage-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 456px;
+    padding: 20px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+
+  .sheet__label {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    color: var(--ink-muted);
+  }
+
+  .sticker-card {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  .sticker-card:active {
+    transform: scale(0.98);
+  }
+
+  .sticker-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 8px;
+    border-radius: 36px;
+  }
+
+  .sticker-object {
+    position: relative;
+    display: block;
+    width: 320px;
+    height: 320px;
+    filter: drop-shadow(0 16px 20px rgb(17 27 33 / 0.2));
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .sticker-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 6px solid #fff;
+    border-radius: 36px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 64px), calc(100% - 64px) 100%, 0 100%);
+  }
+
+  .sticker-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sticker-flap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 64px;
+    height: 64px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #dfe8e4 100%);
+    transition: transform var(--duration-fast) var(--ease-out);
+    transform-origin: 0 0;
+  }
+
+  .sticker-card[data-playing='true'] .sticker-flap {
+    transform: scale(1.18);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sticker-card:hover .sticker-object {
+      transform: rotate(-1.5deg);
+    }
+    .sticker-card:hover .sticker-flap {
+      transform: scale(1.18);
+    }
+  }
+
+  .sound-pill {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 320px;
+    min-height: 48px;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .sound-pill__label {
+    flex: 1;
+    text-align: left;
+  }
+
+  .sound-pill__time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .sound-bars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 20px;
+  }
+
+  .sound-bars .bar {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .bar-1 { height: 8px; }
+  .bar-2 { height: 18px; }
+  .bar-3 { height: 12px; }
+  .bar-4 { height: 6px; }
+
+  @keyframes waveBounce {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1.1); }
+  }
+
+  .sticker-card[data-playing='true'] .bar-1 { animation: waveBounce 460ms var(--ease-in-out) 0ms infinite; }
+  .sticker-card[data-playing='true'] .bar-2 { animation: waveBounce 420ms var(--ease-in-out) 110ms infinite; }
+  .sticker-card[data-playing='true'] .bar-3 { animation: waveBounce 480ms var(--ease-in-out) 210ms infinite; }
+  .sticker-card[data-playing='true'] .bar-4 { animation: waveBounce 440ms var(--ease-in-out) 70ms infinite; }
+
+  .sound-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--bg-hover);
+  }
+
+  .sound-progress__fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .hero__stage-note {
+    margin-top: 12px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    text-align: center;
+    max-width: 40ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sticker-card[data-playing='true'] .bar { animation: none !important; }
+    .sticker-object, .sticker-flap, .sticker-card { transition: none !important; }
+  }
+
+  @media (max-width: 960px) {
+    .hero { min-height: auto; padding-block: 32px 52px; }
+    .hero__grid { grid-template-columns: 1fr; gap: 36px; }
+    .hero__copy { max-width: 60ch; }
+  }
+
+  @media (max-width: 520px) {
+    .hero__actions { flex-direction: column; align-items: stretch; }
+    .hero__actions .btn { width: 100%; }
+    .sheet { padding: 16px 16px 24px; }
+    .sticker-object { width: 260px; height: 260px; }
+    .sticker-media { border-radius: 30px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 52px), calc(100% - 52px) 100%, 0 100%); }
+    .sticker-flap { width: 52px; height: 52px; }
+    .sound-pill { width: 260px; }
+  }
+</style>
